@@ -1,0 +1,27 @@
+grievance-rca/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── Makefile              # make data / pipeline / app / eval
+├── data/
+│   ├── raw/              # synthetic complaints CSV
+│   ├── processed/        # embeddings .npy, clusters
+│   └── grievance.db      # SQLite
+├── src/
+│   ├── config.py         # taxonomy, districts, thresholds
+│   ├── generate_data.py  # step 3
+│   ├── preprocess.py     # clean + PII redaction
+│   ├── embed.py          # sentence-transformers (+TF-IDF fallback)
+│   ├── dedup.py          # near-duplicate detection
+│   ├── cluster.py        # root-cause clustering
+│   ├── rootcause.py      # summaries + "why flagged"
+│   ├── recommend.py      # preventive action rules
+│   ├── trends.py         # emerging-issue alerts
+│   ├── interventions.py  # before/after tracking
+│   ├── db.py             # SQLite schema + audit log
+│   └── evaluate.py       # F1, acceptance, repeat rate, etc.
+├── api/main.py           # FastAPI wrapper
+├── app/dashboard.py      # Streamlit
+├── tests/test_redaction.py
+├── docs/pilot_plan.md
+└── .github/workflows/ci.yml
